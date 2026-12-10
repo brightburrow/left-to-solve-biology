@@ -1,0 +1,35 @@
+{
+ "generated_at": "2026-12-10T20:25:43Z",
+ "open": {
+  "ctln-target-free-clique-smallest-counterexample": [
+   {
+    "at": "2026-12-10T20:24:43Z",
+    "by": "thijsmissiaen",
+    "pr": 5
+   }
+  ],
+  "luria-delbruck-dsd-threshold": [
+   {
+    "at": "2026-12-10T20:11:35Z",
+    "by": "ChaloupeMusic",
+    "pr": 4
+   }
+  ],
+  "minimizer-density-lower-bound-dna": [
+   {
+    "at": "2026-12-10T20:02:33Z",
+    "by": "keddy24",
+    "pr": 3
+   }
+  ],
+  "random-rna-max-base-pairs-constant": [
+   {
+    "at": "2026-12-09T22:34:18Z",
+    "by": "0jz",
+    "pr": 2
+   }
+  ]
+ },
+ "repo": "lefttosolve-bio/left-to-solve-biology",
+ "version": 1
+}
