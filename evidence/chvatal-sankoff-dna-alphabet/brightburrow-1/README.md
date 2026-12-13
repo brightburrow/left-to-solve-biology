@@ -8,7 +8,7 @@ exists.
 
 This submission certifies the rigorous rational enclosure
 $$\frac{1}{4} \le \gamma_4 \le \frac{33}{49} \approx 0.6734693878,$$
-strictly improving the best previously published/catalogued upper bound $\gamma_4 \le 0.678861544257$ (Kirschenman 2026, $282{,}744{,}268$ states) by **$-0.005392$**, using **$74\times$ fewer states** ($N = 3{,}800{,}000$ canonical states, $E = 29{,}501{,}216$ edges). The entire certificate is constructed and independently verified from scratch in pure Python + `numpy` inside the single-CPU, $2\text{ GiB}$ sandbox with **zero floating-point trust** in the certification pass.
+where the upper endpoint $\gamma_4 \le 33/49$ is machine-certified by `run.py` and the trivial lower endpoint $\gamma_4 \ge 1/4$ is proved analytically below (in prose, not computed by `run.py`). The upper bound strictly improves the best previously published/catalogued upper bound $\gamma_4 \le 0.678861544257$ (Kirschenman 2026, $282{,}744{,}268$ states) by **$-0.005392$**, using **$74\times$ fewer states** ($N = 3{,}800{,}000$ canonical states; $E = 29{,}471{,}314$ edges on `x86_64` Linux). The entire upper-bound certificate is constructed and independently verified from scratch in pure Python + `numpy` inside the single-CPU, $2\text{ GiB}$ sandbox with **zero floating-point trust** in the certification pass.
 
 | Source | Method | Canonical States | Certified Upper Bound |
 |---|---|---:|---:|
@@ -179,9 +179,10 @@ $$\frac{-\frac{1}{16}\sum_{r=0}^{4} F_r \log\bigl(16\, c_X(r)\, c_Y(r)\bigr)}{\l
 
 ## 7. Exact Certificate Parameters & Reproducibility
 
-- **Claimed interval:** `["1/4", "33/49"]` ($\approx [0.250000,\; 0.6734693878]$).
+- **Claimed interval:** `["1/4", "33/49"]` ($\approx [0.250000,\; 0.6734693878]$), where the upper bound $\gamma_4 \le 33/49$ is machine-certified by `run.py` and the lower bound $\gamma_4 \ge 1/4$ is the analytical prose bound from Section 1.
 - **Exact rational weights:** $D_C = 1000$, $CX = (189, 168, 169, 168, 160, 167)$, $CY = (189, 168, 169, 168, 160, 166)$, $y = 16761 / 5000 = 3.3522$, $D = 5{,}000{,}000{,}000$.
-- **Verified certificate size & slack:** $N = 3{,}800{,}000$ canonical states, $E = 29{,}501{,}216$ edges, $V_{\max} = 57{,}646{,}075$, **`0 / 3,800,000` violations**, $\max_i (A V)_i / (D V)_i = 0.999943059 < 1$ ($\approx 57\text{ ppm}$ strict margin).
-- **Single-CPU benchmark (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /usr/bin/time -l python -I run.py`, Python 3.12 + `numpy==2.2.6`):**
-  - Wall time: **`313 s`** (`3.0 s` self-audits, `1.9 s` BFS seed, `20.4 s` Rd 0, `63.9 s` Rd 1, `108.4 s` Rd 2, `102.0 s` Rd 3, `12.2 s` independent exact `int64` certification).
-  - Memory: **`1.01 GiB`** peak memory footprint (`1.26 GiB` max RSS), comfortably within the $2\text{ GiB}$ container limit.
+- **Verified certificate size & slack (`x86_64` Linux, `numpy 1.26.4` and `2.2.6`):** $N = 3{,}800{,}000$ canonical states, $E = 29{,}471{,}314$ edges, $V_{\max} = 57{,}646{,}075$, **`0 / 3,800,000` violations**, $\max_i (A V)_i / (D V)_i = 0.999973447 < 1$ ($\approx 27\text{ ppm}$ strict margin).
+  - *Architecture note:* Because the untrusted heuristic prune/regrow ranking uses floating-point arithmetic, tie-breaking can vary slightly across CPU architectures (for example, an Apple Silicon ARM64 run produces $E = 29{,}501{,}216$ edges and $\max_i (A V)_i / (D V)_i = 0.999943059$, $\approx 57\text{ ppm}$ margin). In all cases, `exact_certify_witnessed` independently verifies `viol == 0` in exact `int64` arithmetic for the exact state set produced, certifying the same upper bound $\gamma_4 \le 33/49$.
+- **Single-CPU runtime & memory (comfortably within the $2\text{ GiB}$ container limit):**
+  - `x86_64` Linux sandbox (Python 3.12, single core): **`365–397 s`** wall time (`numpy 2.2.6` / `1.26.4`), **`0.93–0.94 GiB`** peak RSS; **`419 s`** in the GitHub Actions Docker sandbox.
+  - Apple Silicon ARM64 reference run (Python 3.12 + `numpy==2.2.6`, single core): **`313 s`** wall time, **`1.01 GiB`** peak memory footprint (`1.26 GiB` max RSS).
